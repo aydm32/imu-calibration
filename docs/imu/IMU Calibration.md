@@ -10,9 +10,11 @@
 - MPU6050 sensor module.
 - Jumping wires.
 # Procedure
-- The sensor will send data to the PC Serially using USB-CDC driver for STM32, and then from the Python side we will use PySerial lib to open the serial port and then process the data.
+- The sensor will send data to the PC Serially using Arduino Nano, and then from the Python side we will use PySerial lib to open the serial port and then process the data.
 
 # Theoretical Preparation
+
+
 
 
 

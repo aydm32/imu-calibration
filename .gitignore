@@ -1,4 +1,4 @@
 .pio
 docs/.obsidian 
 compile_commands.json
-
+.*

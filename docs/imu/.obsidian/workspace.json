@@ -11,10 +11,14 @@
             "id": "b805ab6d1d4ed1ff",
             "type": "leaf",
             "state": {
-              "type": "empty",
-              "state": {},
+              "type": "markdown",
+              "state": {
+                "file": "IMU Calibration.md",
+                "mode": "source",
+                "source": false
+              },
               "icon": "lucide-file",
-              "title": "New tab"
+              "title": "IMU Calibration"
             }
           }
         ]
@@ -186,7 +190,7 @@
   },
   "active": "b805ab6d1d4ed1ff",
   "lastOpenFiles": [
-    "IMU Calibration.md",
-    "MPU6050.md"
+    "MPU6050.md",
+    "IMU Calibration.md"
   ]
 }
