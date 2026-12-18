@@ -1,4 +1,7 @@
 .pio
-docs/.obsidian 
+docs/.obsidian
 compile_commands.json
 .*
+
+/.quarto/
+**/*.quarto_ipynb
