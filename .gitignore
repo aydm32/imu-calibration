@@ -2,6 +2,9 @@
 docs/.obsidian
 compile_commands.json
 .*
-
+_site/
+/.quarto/
+.venv/
+__pycache__/
 /.quarto/
 **/*.quarto_ipynb
