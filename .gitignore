@@ -1,10 +1,12 @@
 .pio
 docs/.obsidian
 compile_commands.json
-.*
-_site/
-/.quarto/
+.quarto/
 .venv/
 __pycache__/
-/.quarto/
 **/*.quarto_ipynb
+_freeze/
+_site/ 
+_quarto.yml 
+index.qmd
+.cache/
