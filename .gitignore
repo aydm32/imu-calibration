@@ -6,7 +6,7 @@ compile_commands.json
 __pycache__/
 **/*.quarto_ipynb
 _freeze/
-_site/ 
-_quarto.yml 
-index.qmd
+_site/
 .cache/
+
+/.quarto/
