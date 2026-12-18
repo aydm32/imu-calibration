@@ -1,0 +1,23 @@
+[
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Gyro bias from a static recording",
+    "section": "",
+    "text": "\\[\n\\omega_\\text{meas} = \\omega + b_g + n_g\n\\]"
+  },
+  {
+    "objectID": "index.html#model",
+    "href": "index.html#model",
+    "title": "Gyro bias from a static recording",
+    "section": "",
+    "text": "\\[\n\\omega_\\text{meas} = \\omega + b_g + n_g\n\\]"
+  },
+  {
+    "objectID": "index.html#load-the-data",
+    "href": "index.html#load-the-data",
+    "title": "Gyro bias from a static recording",
+    "section": "Load the data",
+    "text": "Load the data\n\n\nCode\nimport numpy as np\ndata = np.genfromtxt(\"data/bias_gyro/bias_120s.csv\", delimiter=\",\", skip_header=1)\ng = data[:, 5:8] / 131.0\ng.mean(axis=0)\n\n\narray([-2.60253406,  0.23085564,  0.37687979])\n\n\n\n\n\nAllan deviation"
+  }
+]
