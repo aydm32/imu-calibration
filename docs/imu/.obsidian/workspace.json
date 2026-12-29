@@ -4,11 +4,11 @@
     "type": "split",
     "children": [
       {
-        "id": "a19b8d4eb017c223",
+        "id": "0b7bc8f3f5fa5170",
         "type": "tabs",
         "children": [
           {
-            "id": "d0b3f83fad11af77",
+            "id": "77fbcf2fec88b659",
             "type": "leaf",
             "state": {
               "type": "empty",
@@ -184,8 +184,9 @@
       "bases:Create new base": false
     }
   },
-  "active": "d0b3f83fad11af77",
+  "active": "77fbcf2fec88b659",
   "lastOpenFiles": [
+    "file:/home/geto/Projects/cubesat/README.md",
     "IMU Calibration.md",
     "file:/home/geto/Code/imu/README.md",
     "MPU6050.md"

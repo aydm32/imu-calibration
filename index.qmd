@@ -1,23 +1,143 @@
 ---
-title: "Gyro bias from a static recording"
+title: "MEMS IMU Calibration using MPU6050"
+author: Ayad Mohamed
 date: 2026-12-18
-categories: [gyro, calibration]
+categories: [gyroscope,accelerometer, calibration, sensors, MEMS]
+toc: true
 jupyter: python3
 ---
 
-## Model
+## Introduction
+  
+
+## Objective
+- Record Sensor data in .csv files 
+- Extract the calibration parameters
+- Apply the calibration to the new readings and evaluate
+- Characterize the sensor noise (Allan variance)
+- Implement complementary filter
+
+## Materials Used
+
+### Hardware
+- MPU6050 (cheapest IMU available)
+- Arduino Nano 
+- PC
+- Breadboard and jumper wires
+- USB cable
+
+### Software
+- Python3 with libraries see requirements.txt
+- Platformio (lib used: Arduino.h, Wire.h)
+
+## Theory :)
+
+### Coordinate Frames 
+
+We use two coordinate frame of reference: 
+
+- **Body frame**: $(x_b, y_b, z_b)$ fixed to the sensor. 
+
+- **World frame**: $(x_w, y_w, z_w)$ fixed to the ground, with $z_w$ pointing up. 
+
+All sensor ouputs are expressed in the body frame. Calibration finds the map from the raw readings to the corrected physical values.
+
+### Measurment Model
+
+Each axis of a MEMS sensor is an imperfect linear transducer.
+The most widely used sensor model for low-cost MEMS is called **triaxial sensor model** 
+(also called the *affine measurement model*): 
 
 $$
-\omega_\text{meas} = \omega + b_g + n_g
+y_{\text{meas}}(t) = \mathbf{K}\,y_{\text{true}}(t) + \mathbf{b}(t) + \mathbf{n}(t)  \qquad  \mathbf{n}(t) \sim \mathcal{N}(\mathbf{0},\boldsymbol{\Sigma})
+$$ {#eq-sensor-model}
+
+Where
+
+- $y_{\text{meas}}$ : Sensor output
+- $y_{\text{true}}$ : True physical value
+- $\mathbf{K}$ :  $3 \times 3$ scale factor and cross-axis misalignment matrix
+- $\mathbf{b}$ : Bias vector (may vary with temperature)
+- $\mathbf{n}$ : Random noise term (zero-mean)
+- $\boldsymbol{\Sigma}$ : 3x3 Covariance matrix contains axis variances in the diagonal 
+
+This model assumes: (i) the sensor is **linear** within its full-scale range, (ii) the bias is **constant over a short window**, and (iii)
+the noise is **zero-mean and Gaussian**. the first two assumptions are what the calibration procedure tests, and the third is what Allan variance measures. 
+
+### The Calibration Problem
+
+Calibration is the inverse problem: given measurments $y_{\text{meas}}$ and known true inputs $y_{\text{true}}$, estimate $\mathbf{K}$ and $\mathbf{b}$
+so that we can recover the physical value from future readings:
+
+$$
+y_{\text{true}} = \mathbf{K}^{-1}\bigl(y_{\text{meas}} - \mathbf{b}\bigr)
+$$ {#eq-inverse-model}
+
+With six or more known input-ouput pairs, @eq-sensor-model is linear in the unknown $\mathbf{K}$ and $\mathbf{b}$, so we solve it by **least squares**.
+
+
+
+
+## Accelerometer Calibration
+
+The Accelerometer has no absolute external reference, it only measures a specific force. But whe the sensor is **at rest**, the only force it measures is gravity,
+and gravity has a **a known magnitude of $1\,g$** and known dirction in the world frame:
+
+$$
+a_{\text{true}} = \begin{bmatrix} g_x \\ g_y \\ g_z \end{bmatrix}, \qquad  \lVert a_{\text{true}} \rVert = 1\,g 
 $$
 
-## Load the data
+### Six-position method
 
-```{python}
-import numpy as np
-data = np.genfromtxt("data/bias_gyro/bias_120s.csv", delimiter=",", skip_header=1)
-g = data[:, 5:8] / 131.0
-g.mean(axis=0)
-```
+In order to solve @eq-inverse-model for $\mathbf{K}$ and $\mathbf{b}$, we need at least 12 equations. Each static position will gives us 3 eqautions, 
+so 4 suitably different orientations are the minimum, we choosed six because it's a cool number. Actually augmenting the number of equations will enhance 
+accuracy because it lets us to average more errors.
 
-![Allan deviation](docs/figures/gyro.png)
+The equation is
+
+$$
+\tilde{\mathbf{a}} = \mathbf{K}^{-1}\bigl(\mathbf{a}_\text{meas} - \mathbf{b}\bigr)
+$$
+
+after doing some algebra we will get the following relations 
+
+$$
+b_i = \frac{a_i^{+} + a_i^{-}}{2},
+  \qquad
+k_i = \frac{a_i^{+} - a_i^{-}}{2g}.
+$$
+
+such that $b_i$, $k_i$ are the components of the $\mathbf{b}$ and $\mathbf{K}$ respectively.
+
+- In order to get this values, we need to place the IMU in six static orientations 
+  $(-X, +X, +Y, -Y, +Z, -Z)$. Then start recording raw measurments for 60 ~ 90 seconds.
+
+- You need to be sure that the sensor is fixed, In my case I used some hot glue to fix the sensor with Breadboard.
+
+
+
+
+
+
+## Gyroscope Calibration
+
+### Gyroscope bias
+
+### Gyroscope Thermal bias
+
+
+## Noise Characterization
+
+### Allan variance method
+
+## Complementary filter
+
+
+## Conclusion
+
+
+## References 
+
+## Code and Data
+
+
