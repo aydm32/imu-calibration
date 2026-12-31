@@ -1,5 +1,5 @@
 .pio
-docs/.obsidian
+docs/imu/.obsidian
 compile_commands.json
 .quarto/
 .venv/
