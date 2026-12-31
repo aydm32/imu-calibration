@@ -8,5 +8,10 @@ __pycache__/
 _freeze/
 _site/
 .cache/
+index_files/
+index.aux
+index.log 
+index.tex 
+index.toc 
 
 /.quarto/

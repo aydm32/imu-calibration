@@ -2,13 +2,11 @@
 #include <Wire.h>
 
 // NOTE: Temperature in degrees C =
-//   (TEMP_OUT Register Value as a signed quantity)/333.87 + 21
-
 // Output: t_ms,jitter_ms,ax,ay,az,gx,gy,gz,temp  (raw counts)
-//   accel 16384 LSB/g | gyro 131 LSB/(deg/s) | temp_C = raw/333.87 + 21
+//   accel 16384 LSB/g  , gyro 131 LSB/(deg/s) ,  temp_C = raw/333.87 + 21
 // jitter_ms = (time since previous sample) - 10 ms
 // I2C: SDA -> A4, SCL -> A5
-// for Wire.begin() I2C0 : SDA -> A4 |  SCL -> A5
+// for Wire.begin() I2C0 : SDA -> A4 , SCL -> A5
 
 #define I2C_FREQ 400000UL // for fast mode
 #define SERIAL_BAUD 115200UL
@@ -19,9 +17,9 @@
 #define MPU6050_ACCEL_CFG 0x1C // AFS_SEL = 0 for |2g| 0x00
 #define ACCEL_XOUT_H 0x3B
 #define MPU6050_DLPF_GYRO 0x1A  // Digital low pass filter address (gyro)
-#define MPU6050_DLPF_ACCEL 0x1D // DLPF (ACCEL)
+#define MPU6050_DLPF_ACCEL 0x1D //  Digital low pass filter address (ACCEL)
 #define MPU6050_SMPLRT_DIV 0x19 // sample rate divider f = 1000 / (1+divider)
-#define MPU6050_INT_ENABLE 0x38 // INT_ENABLE: data-ready flag
+#define MPU6050_INT_ENABLE 0x38 // data-ready flag
 #define MPU6050_INT_STATUS 0x3A
 #define MPU6050_WHO 0x75
 #define PERIOD_MS 10

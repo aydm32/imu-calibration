@@ -1,7 +1,7 @@
 import numpy as np
 
-# ---------- Phase A: gyro bias ----------
-#  choose the data file for 1 min
+#  1.gyro bias
+
 data = np.genfromtxt("data/mpu_t5.csv", delimiter=",", skip_header=1)
 
 SENS_GYRO = 131.0

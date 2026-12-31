@@ -4,11 +4,11 @@
     "type": "split",
     "children": [
       {
-        "id": "0b7bc8f3f5fa5170",
+        "id": "ca108420a40efb5d",
         "type": "tabs",
         "children": [
           {
-            "id": "77fbcf2fec88b659",
+            "id": "68810385cc74e4d7",
             "type": "leaf",
             "state": {
               "type": "empty",
@@ -184,8 +184,9 @@
       "bases:Create new base": false
     }
   },
-  "active": "77fbcf2fec88b659",
+  "active": "68810385cc74e4d7",
   "lastOpenFiles": [
+    "file:/home/geto/Code/eurobot/README.md",
     "file:/home/geto/Projects/cubesat/README.md",
     "IMU Calibration.md",
     "file:/home/geto/Code/imu/README.md",
