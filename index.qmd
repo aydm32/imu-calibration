@@ -1,5 +1,5 @@
 ---
-title: "MEMS IMU Calibration using MPU6050"
+title: "MEMS IMU Calibration"
 author: Ayad Mohamed
 date: 2026-12-18
 categories: [gyroscope,accelerometer, calibration, sensors, MEMS]
@@ -8,7 +8,20 @@ jupyter: python3
 ---
 
 ## Introduction
-  
+
+Every drone or robot needs to know it's movement, to achive this you need to use sensors to tell about the system movements. 
+One of the important sensors are accelerometer and gyroscope. Usually they came in one unit called IMU. The mostly used IMUs nowadays are
+MEMS sensors, becasue they are low-cost and manufctured in small SMD packages.
+Which make them perfect for embedded systems. In general every sensor will introduce some errors to the measurements
+due to the change of temperature, manufcturer imperfections, world noise (maybe some cosmic rays nobody knows),
+for , always we need 
+to do some work with filtering and estimation to use this information in smart systems like drones or robots. 
+
+In this blog 
+
+
+
+
 
 ## Objective
 - Record Sensor data in .csv files 
@@ -32,15 +45,7 @@ jupyter: python3
 
 ## Theory :)
 
-### Coordinate Frames 
-
-We use two coordinate frame of reference: 
-
-- **Body frame**: $(x_b, y_b, z_b)$ fixed to the sensor. 
-
-- **World frame**: $(x_w, y_w, z_w)$ fixed to the ground, with $z_w$ pointing up. 
-
-All sensor ouputs are expressed in the body frame. Calibration finds the map from the raw readings to the corrected physical values.
+The Goald of Calibration is finds the map from the raw readings to the corrected physical values.
 
 ### Measurment Model
 
